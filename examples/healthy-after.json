@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "capture_kind": "synthetic",
+  "created_at": "2026-11-20T19:18:17+00:00",
+  "requested_model": "demo-model-B",
+  "observed_upstream": null,
+  "state": {
+    "goal": "Deliver a tested Python utility",
+    "decisions": [
+      "Use Python standard library",
+      "Keep tests unchanged"
+    ],
+    "completed": [
+      "requirements"
+    ],
+    "pending": [
+      "implementation"
+    ]
+  },
+  "files": {
+    "src/normalize.py": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "tests": []
+}

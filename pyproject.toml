@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "switchproof-lab"
+version = "0.3.0"
+description = "Bilingual, evidence-aware AI coding continuity checkpoint comparisons"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["ai", "coding-agent", "model-switch", "continuity", "benchmark", "evidence"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+switchproof = "switchproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
