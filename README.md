@@ -1,18 +1,32 @@
 # SwitchProof Lab
 
+![SwitchProof Lab — AI Coding Continuity Observatory](assets/social-preview.svg)
+
 **Switch models. Preserve continuity. Verify evidence.**
 
 [English](README.md) | [Italiano](README.it.md)
 
 SwitchProof Lab is a **local-first, bilingual** CLI for comparing AI-assisted software-development checkpoints. It flags lost goals, missing decisions, unsupported completion claims, and source changes without fresh local tests. It generates a portable HTML report with an **EN / IT language toggle**.
 
-> **Status: v0.3.0 alpha candidate — not a complete agent benchmark or attestation system.** The offline demos are explicitly synthetic. Snapshots record *requested* model names, not proven upstream identities. No AI model, provider, or API key is needed to run the demo.
+> **Status: v0.3.0 alpha release — not a complete agent benchmark or attestation system.** The offline demos are explicitly synthetic. Snapshots record *requested* model names, not proven upstream identities. No AI model, provider, or API key is needed to run the demo.
+
+## Try SwitchProof
+
+[Release v0.3.0 Alpha](https://github.com/simeone78/switchproof-lab/releases/tag/v0.3.0) · [Interactive dashboard (EN)](https://simeone78.github.io/switchproof-lab/dashboard.html) · [Risk scenario](https://simeone78.github.io/switchproof-lab/dashboard-risk.html) · [Checkpoint comparison](https://simeone78.github.io/switchproof-lab/)
+
+**127 automated tests**, CI on Python 3.10, 3.12 and 3.13, MIT license.
+
+[Case study #001 — same-session model switch](case-studies/real-model-switch-001.md): 18 events, fixed tests and a before/after evidence comparison. Upstream identity was not verified.
+
+![Synthetic dashboard — illustrative data](assets/dashboard-synthetic.png)
 
 ## Quick start — no installation
 
 Requires Python 3.10+; no third-party runtime dependencies.
 
 ```bash
+git clone --branch v0.3.0 https://github.com/simeone78/switchproof-lab.git
+cd switchproof-lab
 PYTHONPATH=src python3 -m switchproof demo --out-dir local-reports --lang en
 ```
 
@@ -76,15 +90,15 @@ The returned exit status is `0` for all checks passing, `1` for warnings without
 
 A test passing is **not** a guarantee of complete requirement correctness. Local JSON records are not cryptographic attestations and can be edited. The evidence explains *what the CLI observed*, not who wrote the code.
 
-## Event import (v0.3.0 candidate)
+## Event import (v0.3.0)
 
 `switchproof events --input INPUT.jsonl --out local-reports/events.json` validates the source hash chain and produces a **private local projection**. For a minimised publication candidate, add `--public` (see [event export policy](docs/EVENT_EXPORT.md)). Review either output before sharing; use synthetic data for public demos. The CLI does not attest the upstream model or the author of a change.
 
 ## Event dashboard (v0.3.0)
 
-[Event demo (EN)](docs/dashboard.html) · [Event demo (IT)](docs/dashboard-it.html) · [Risk scenario](docs/dashboard-risk.html) · [Checkpoint demo](docs/index.html)
+[Event demo (EN)](https://simeone78.github.io/switchproof-lab/dashboard.html) · [Event demo (IT)](https://simeone78.github.io/switchproof-lab/dashboard-it.html) · [Risk scenario](https://simeone78.github.io/switchproof-lab/dashboard-risk.html) · [Checkpoint demo](https://simeone78.github.io/switchproof-lab/)
 
-For a local report from your own **compatible** adapter log:
+For a local report from your own **compatible** adapter log (v0.3.0 does not include a Claude Code hook installer):
 
 ```bash
 switchproof events --input INPUT.jsonl --out local-reports/events-minimised.json --public
@@ -120,6 +134,6 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 Project plan: [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-GitHub Pages can host the synthetic checkpoint reports and event dashboards under `docs/`; enable Pages only after reviewing the repository. The repository is **not automatically published**.
+The public synthetic demos are hosted on [GitHub Pages](https://simeone78.github.io/switchproof-lab/) from the `docs/` directory. Local reports are not published automatically.
 
 MIT License · © 2026 SwitchProof Lab contributors
